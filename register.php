@@ -1,0 +1,41 @@
+<?php
+session_start();
+
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>registrasi akun kantin</title>
+</head>
+
+<body>
+  <h2>Daftar Akun Sajira</h2>
+
+  <form action="proses_register.php" method="post">
+    <label for="nama">Nama Lengkap :</label>
+    <input type="text" name="nama" id="nama"><br><br>
+
+    <label for="username">Username :</label>
+    <input type="text" name="username" id="username"><br><br>
+
+    <label for="password">Password :</label>
+    <input type="password" name="password" id="password"><br><br>
+
+    <label for="role">Daftar Sebagai :</label>
+    <select id="role" name="role">
+      <option value="">-- Pilih jenis anggota --</option>
+      <option value="mahasiswa">Mahasiswa</option>
+      <option value="admin">Admin Kantin</option>
+    </select><br><br>
+
+    <button type="submit">Buat Akun</button>
+  </form>
+  <p>Sudah Punya Akun? <a href="login.php">Login Di Sini</a></p>
+</body>
+
+</html>
