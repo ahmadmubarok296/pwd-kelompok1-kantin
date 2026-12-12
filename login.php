@@ -1,0 +1,33 @@
+<?php
+session_start();
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Sistem Kantin</title>
+</head>
+<body>
+  <h2>Login Akun</h2>
+
+  <form action="proses_login.php" method="post">
+    <label for="username">Usename : </label>
+    <input type="text" name="username" id="username"><br><br>
+
+    <label for="password">Password : </label>
+    <input type="password" name="password" id="password"><br><br>
+
+    <button type="submit">Login</button>
+  </form>
+    <p style="color: red;">
+    <?php
+    if (isset($_SESSION['login_error'])) {
+      echo $_SESSION['login_error'];
+      unset($_SESSION['login_error']);
+    }
+    ?>
+  </p>
+  <p>Belum Punya Akun? <a href="register.php">Daftar Di Sini</a></p>
+</body>
+</html>
