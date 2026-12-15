@@ -29,6 +29,7 @@ session_start();
       <option value="">-- Pilih jenis anggota --</option>
       <option value="mahasiswa">Mahasiswa</option>
       <option value="admin">Admin Kantin</option>
+      <option value="penjual">Penjual</option>
     </select><br><br>
 
     <button type="submit">Buat Akun</button>
