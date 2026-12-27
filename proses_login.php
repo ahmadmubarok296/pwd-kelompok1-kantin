@@ -21,7 +21,7 @@ if ($user && password_verify($password, $user['password'])) {
   $_SESSION['username'] = $user['username'];
   $_SESSION['role'] = $user['role'];
 
-  header("Location: profil.php");
+  header("Location: menu.php");
   exit;
 }
 

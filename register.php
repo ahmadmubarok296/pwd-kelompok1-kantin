@@ -27,14 +27,15 @@ session_start();
     <label for="role">Daftar Sebagai :</label>
     <select id="role" name="role" required>
       <option value="">-- Pilih jenis anggota --</option>
-      <option value="mahasiswa">Mahasiswa</option>
-      <option value="admin">Admin Kantin</option>
-      <option value="penjual">Penjual</option>
+      <option value="Pembeli">Mahasiswa</option>
+      <option value="Pembeli">Dosen</option>
+      <option value="Penjual">Penjual</option>
     </select><br><br>
 
     <button type="submit">Buat Akun</button>
   </form>
   <p>Sudah Punya Akun? <a href="login.php">Login Di Sini</a></p>
+  <a href="index.php">Kembali ke dashboard</a>
 </body>
 
 </html>
