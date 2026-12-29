@@ -24,11 +24,6 @@ $role = $_SESSION['role'] ?? "";
     <a href="riwayat.php">Riwayat Pesanan</a>
     <?php } ?>
 
-    <?php if ($role == "Administrator") { ?>
-    <a href="kelola_kantin.php">Kelola Kantin</a>
-    <a href="verifikasi_menu.php">verifikasi Menu</a>
-    <?php } ?>
-
     <a href="profil.php">Profil</a>
 
     <p>Halo, <?php echo htmlspecialchars($nama) ?></p>

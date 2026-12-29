@@ -12,7 +12,7 @@ session_start();
   <h2>Login Akun</h2>
 
   <form action="proses_login.php" method="post">
-    <label for="username">Usename : </label>
+    <label for="username">Username : </label>
     <input type="text" name="username" id="username" required><br><br>
 
     <label for="password">Password : </label>

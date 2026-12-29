@@ -21,8 +21,15 @@ if ($user && password_verify($password, $user['password'])) {
   $_SESSION['username'] = $user['username'];
   $_SESSION['role'] = $user['role'];
 
-  header("Location: menu.php");
-  exit;
+  if($user['role'] == 'Pembeli') {
+    header("Location: menu.php");
+    exit;
+  }
+
+  if($user['role'] == 'Penjual') {
+    header("Location: kelola_kantin.php");
+    exit;
+  }
 }
 
 $_SESSION['login_error'] = "Username atau password salah.";
