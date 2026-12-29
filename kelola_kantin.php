@@ -1,7 +1,6 @@
 <?php
-require_once "koneksi.php";
 require_once "auth.php";
-require_once "navbar.php";
+require_once "koneksi.php";
 
 $id_penjual = $_SESSION['user_id'];
 $sql = "SELECT * FROM kantin WHERE id_penjual = ?";
@@ -21,6 +20,8 @@ $kantin = mysqli_fetch_assoc($result);
   <title>kelola kantin</title>
 </head>
 <body>
+  <?php require_once "navbar.php"; ?>
+  
   <h2>Kelola Kantin</h2>
   <?php
   if(!$kantin) {

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 27, 2026 at 11:06 AM
+-- Generation Time: Dec 29, 2026 at 02:29 AM
 -- Server version: 8.0.45
 -- PHP Version: 8.1.10
 
@@ -61,9 +61,7 @@ CREATE TABLE `menu` (
   `id_kantin` int NOT NULL,
   `nama_menu` varchar(100) COLLATE utf8mb4_general_ci NOT NULL,
   `harga` int NOT NULL,
-  `status_menu` enum('tersedia','habis') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'tersedia',
-  `status_verifikasi` enum('menunggu','disetujui','ditolak') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'menunggu',
-  `catatan_admin` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL
+  `status_menu` enum('tersedia','habis') CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'tersedia'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -102,7 +100,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id_users`, `nama`, `username`, `password`, `role`, `created_at`) VALUES
-(1, 'Admin Sajira', 'adminsajira', '$2y$10$s8EW0OBgK4Q3Wt.xMfGNg.SAVM4Akxm0oeH6v7bGLbYCn/alnU95W', 'Administrator', '2026-12-27 10:32:14');
+(1, 'Admin Sajira', 'adminsajira', '$2y$10$nf4NWcKL23vMTPkJOlev1.VFN4OLNJqakRmf7rHBtwmwb43bER6GS', 'Administrator', '2026-12-29 02:28:34');
 
 --
 -- Indexes for dumped tables
