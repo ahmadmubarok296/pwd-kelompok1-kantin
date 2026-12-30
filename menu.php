@@ -1,5 +1,5 @@
 <?php
-require_once "auth.php";
+session_start();
 require_once "koneksi.php";
 
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
