@@ -6,16 +6,16 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
 $role = isset($_SESSION["role"]) ? $_SESSION["role"] : "";
 $user_id = isset($_SESSION["user_id"]) ? (int) $_SESSION["user_id"] : 0;
 
-$sql_dasar = "SELECT menu.id_menu, menu.nama_menu, kantin.nama_kantin, kantin.status_buka,
-              menu.harga, menu.status_menu, menu.status_verifikasi, menu.catatan_admin FROM menu
-              INNER JOIN kantin ON menu.id_kantin = kantin.id_kantin";
-
-if ($role === "penjual") {
-    $sql = $sql_dasar . " WHERE kantin.id_penjual = " . $user_id . " ORDER BY menu.id_menu DESC";
-} elseif ($role === "admin") {
-    $sql = $sql_dasar . " ORDER BY menu.id_menu DESC";
+if($role === "penjual") {
+    $sql = "SELECT menu.id_menu, menu.nama_menu, kantin.nama_kantin, kantin.status_buka,
+            menu.harga, menu.status_menu FROM menu
+            INNER JOIN kantin ON menu.id_kantin = kantin.id_kantin 
+            WHERE kantin.id_penjual = $user_id ORDER BY menu.id_menu DESC";
 } else {
-    $sql = $sql_dasar . " WHERE menu.status_verifikasi = 'disetujui' ORDER BY menu.id_menu DESC";
+    $sql = "SELECT menu.id_menu, menu.nama_menu, kantin.nama_kantin, kantin.status_buka,
+            menu.harga, menu.status_menu FROM menu
+            INNER JOIN kantin ON menu.id_kantin = kantin.id_kantin 
+            ORDER BY menu.id_menu DESC";
 }
 
 $hasil  = mysqli_query($koneksi, $sql);
@@ -37,12 +37,8 @@ $jumlah = $hasil ? mysqli_num_rows($hasil) : 0;
     <div class="container">
         <h1>Daftar Menu Kantin</h1>
 
-        <?php if ($status === "tambah_menunggu") { ?>
-            <p class="sukses">Menu baru ditambahkan dan menunggu persetujuan admin.</p>
-        <?php } elseif ($status === "tambah_sukses") { ?>
+        <?php if ($status === "tambah_sukses") { ?>
             <p class="sukses">Menu baru berhasil ditambahkan.</p>
-        <?php } elseif ($status === "edit_menunggu") { ?>
-            <p class="sukses">Perubahan menu disimpan dan menunggu persetujuan admin.</p>
         <?php } elseif ($status === "edit_sukses") { ?>
             <p class="sukses">Data menu berhasil diperbarui.</p>
         <?php } elseif ($status === "terhapus") { ?>
@@ -53,9 +49,11 @@ $jumlah = $hasil ? mysqli_num_rows($hasil) : 0;
             <p class="gagal">Data menu tidak ditemukan.</p>
         <?php } elseif ($status === "id_tidak_valid") { ?>
             <p class="gagal">ID menu tidak valid.</p>
+        <?php } elseif ($status === "gagal") { ?>
+            <p class="gagal">Terjadi kesalahan saat memproses data menu.</p>
         <?php } ?>
 
-        <?php if ($role === "penjual" || $role === "admin") { ?>
+        <?php if ($role === "penjual") { ?>
             <div class="area-tambah">
                 <a href="tambah_menu.php" class="btn">+ Tambah Menu</a>
             </div>
@@ -66,7 +64,6 @@ $jumlah = $hasil ? mysqli_num_rows($hasil) : 0;
         <?php } elseif ($jumlah === 0) { ?>
             <p>Belum ada data menu.</p>
         <?php } else { ?>
-            <p>Menampilkan <strong><?php echo $jumlah; ?></strong> menu:</p>
             <table>
                 <tr>
                     <th>No</th>
@@ -74,8 +71,7 @@ $jumlah = $hasil ? mysqli_num_rows($hasil) : 0;
                     <th>Nama Kantin</th>
                     <th>Harga</th>
                     <th>Status</th>
-                    <?php if ($role === "penjual" || $role === "admin") { ?>
-                        <th>Verifikasi</th>
+                    <?php if ($role === "penjual") { ?>
                         <th>Aksi</th>
                     <?php } ?>
                 </tr>
@@ -89,19 +85,7 @@ $jumlah = $hasil ? mysqli_num_rows($hasil) : 0;
                         </td>
                         <td>Rp <?php echo number_format((int) $baris["harga"], 0, ",", "."); ?></td>
                         <td><?php echo ($baris["status_menu"] === "tersedia") ? "Tersedia" : "Habis"; ?></td>
-                        <?php if ($role === "penjual" || $role === "admin") { ?>
-                            <td>
-                                <?php if ($baris["status_verifikasi"] === "disetujui") { ?>
-                                    Disetujui
-                                <?php } elseif ($baris["status_verifikasi"] === "ditolak") { ?>
-                                    Ditolak
-                                    <?php if ($baris["catatan_admin"] !== null && $baris["catatan_admin"] !== "") { ?>
-                                        <br>Catatan: <?php echo htmlspecialchars($baris["catatan_admin"]); ?>
-                                    <?php } ?>
-                                <?php } else { ?>
-                                    Menunggu
-                                <?php } ?>
-                            </td>
+                        <?php if ($role === "penjual") { ?>
                             <td>
                                 <a href="edit_menu.php?id=<?php echo (int) $baris["id_menu"]; ?>" class="btn btn-edit">Edit</a>
                                 <form class="inline" action="hapus_menu.php" method="post"
