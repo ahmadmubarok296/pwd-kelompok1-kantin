@@ -8,6 +8,7 @@ $role = isset($_POST['role']) ? trim($_POST['nama']) : "";
 
 if (empty($nama) || empty($username) || empty($password) || empty($role)) {
   header("Location: register.php?pesan=kosong");
+  exit;
 }
 
 $hash = password_hash($password, PASSWORD_DEFAULT);

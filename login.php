@@ -1,5 +1,8 @@
 <?php
 session_start();
+if(isset($_GET['pesan']) && $_GET['pesan'] == "kosong") {
+  echo "<script>alert(Semua formulir wajib diisi!!!);<script>";
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
