@@ -2,9 +2,9 @@
 require_once "koneksi.php";
 
 $nama = isset($_POST['nama']) ? trim($_POST['nama']) : "";
-$username = isset($_POST['username']) ? trim($_POST['nama']) : "";
-$password = isset($_POST['password']) ? trim($_POST['nama']) : "";
-$role = isset($_POST['role']) ? trim($_POST['nama']) : "";
+$username = isset($_POST['username']) ? trim($_POST['username']) : "";
+$password = isset($_POST['password']) ? trim($_POST['password']) : "";
+$role = isset($_POST['role']) ? trim($_POST['role']) : "";
 
 if (empty($nama) || empty($username) || empty($password) || empty($role)) {
   header("Location: register.php?pesan=kosong");

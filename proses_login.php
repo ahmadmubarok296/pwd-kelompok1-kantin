@@ -37,7 +37,6 @@ if ($user && password_verify($password, $user['password'])) {
   }
 }
 
-$_SESSION['login_error'] = "Username atau password salah.";
-header("Location: login.php");
+header("Location: login.php?pesan=gagal");
 exit;
 ?>

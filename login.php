@@ -1,7 +1,10 @@
 <?php
 session_start();
 if(isset($_GET['pesan']) && $_GET['pesan'] == "kosong") {
-  echo "<script>alert(Semua formulir wajib diisi!!!);<script>";
+  echo "<script>alert('Semua formulir wajib diisi!!!');<script>";
+}
+if(isset($_GET['pesan']) && $_GET['pesan'] == "gagal") {
+  echo "<script>alert('Username atau password salah');</script>";
 }
 ?>
 <!DOCTYPE html>
