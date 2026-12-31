@@ -1,5 +1,8 @@
 <?php
 session_start();
+if(isset($_GET['pesan']) && $_GET['pesan'] == "kosong") {
+  echo "<script>alert(Semua formulir wajib diisi!!!);<script>";
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,11 +15,11 @@ session_start();
   <h2>Login Akun</h2>
 
   <form action="proses_login.php" method="post">
-    <label for="username">Usename : </label>
-    <input type="text" name="username" id="username"><br><br>
+    <label for="username">Username : </label>
+    <input type="text" name="username" id="username" required><br><br>
 
     <label for="password">Password : </label>
-    <input type="password" name="password" id="password"><br><br>
+    <input type="password" name="password" id="password" required><br><br>
 
     <button type="submit">Login</button>
   </form>
@@ -29,5 +32,6 @@ session_start();
     ?>
   </p>
   <p>Belum Punya Akun? <a href="register.php">Daftar Di Sini</a></p>
+  <a href="index.php">Kembali ke dashboard</a>
 </body>
 </html>

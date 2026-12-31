@@ -2,8 +2,13 @@
 session_start();
 require_once "koneksi.php";
 
-$username = $_POST['username'];
-$password = $_POST['password'];
+$username = isset($_POST['username']) ? trim($_POST['username']) : "";
+$password = isset($_POST['password']) ? trim($_POST['password']) : "";
+
+if (empty($username) || empty($password)) {
+  header("Location: login.php?pesan=kosong");
+  exit;
+}
 
 $sql = "SELECT id_users, nama, username, password, role FROM users WHERE username = ?";
 $stmt = mysqli_prepare($koneksi, $sql);
@@ -21,8 +26,15 @@ if ($user && password_verify($password, $user['password'])) {
   $_SESSION['username'] = $user['username'];
   $_SESSION['role'] = $user['role'];
 
-  header("Location: profil.php");
-  exit;
+  if($user['role'] == 'Pembeli') {
+    header("Location: menu.php");
+    exit;
+  }
+
+  if($user['role'] == 'Penjual') {
+    header("Location: kelola_kantin.php");
+    exit;
+  }
 }
 
 $_SESSION['login_error'] = "Username atau password salah.";

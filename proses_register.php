@@ -1,10 +1,15 @@
 <?php
 require_once "koneksi.php";
 
-$nama = $_POST['nama'];
-$username = $_POST['username'];
-$password = $_POST['password'];
-$role = $_POST['role'];
+$nama = isset($_POST['nama']) ? trim($_POST['nama']) : "";
+$username = isset($_POST['username']) ? trim($_POST['nama']) : "";
+$password = isset($_POST['password']) ? trim($_POST['nama']) : "";
+$role = isset($_POST['role']) ? trim($_POST['nama']) : "";
+
+if (empty($nama) || empty($username) || empty($password) || empty($role)) {
+  header("Location: register.php?pesan=kosong");
+  exit;
+}
 
 $hash = password_hash($password, PASSWORD_DEFAULT);
 

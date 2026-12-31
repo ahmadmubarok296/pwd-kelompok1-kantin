@@ -1,7 +1,8 @@
 <?php
 session_start();
-
-
+if(isset($_GET['pesan']) && $_GET['pesan'] == "kosong") {
+  echo "<script>alert(Semua formulir wajib diisi!!!);<script>";
+}
 ?>
 
 <!DOCTYPE html>
@@ -18,24 +19,26 @@ session_start();
 
   <form action="proses_register.php" method="post">
     <label for="nama">Nama Lengkap :</label>
-    <input type="text" name="nama" id="nama"><br><br>
+    <input type="text" name="nama" id="nama" required><br><br>
 
     <label for="username">Username :</label>
-    <input type="text" name="username" id="username"><br><br>
+    <input type="text" name="username" id="username" required><br><br>
 
     <label for="password">Password :</label>
-    <input type="password" name="password" id="password"><br><br>
+    <input type="password" name="password" id="password" required><br><br>
 
     <label for="role">Daftar Sebagai :</label>
-    <select id="role" name="role">
+    <select id="role" name="role" required>
       <option value="">-- Pilih jenis anggota --</option>
-      <option value="mahasiswa">Mahasiswa</option>
-      <option value="admin">Admin Kantin</option>
+      <option value="Pembeli">Mahasiswa</option>
+      <option value="Pembeli">Dosen</option>
+      <option value="Penjual">Penjual</option>
     </select><br><br>
 
     <button type="submit">Buat Akun</button>
   </form>
   <p>Sudah Punya Akun? <a href="login.php">Login Di Sini</a></p>
+  <a href="index.php">Kembali ke dashboard</a>
 </body>
 
 </html>
