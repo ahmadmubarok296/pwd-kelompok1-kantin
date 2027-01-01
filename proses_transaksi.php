@@ -84,4 +84,58 @@ for ($i = 0; $i < count($item_terpilih); $i++) {
 }
 
 mysqli_stmt_close($stmt_menu);
+
+$tanggal = date("Y-m-d");
+$status_awal = "Diproses";
+
+$sql_transaksi = "INSERT INTO transaksi (id_user, tanggal, jam_ambil, catatan, total, status)
+                  VALUES (?, ?, ?, ?, ?, ?)";
+$stmt_transaksi = mysqli_prepare($koneksi, $sql_transaksi);
+
+if (!$stmt_transaksi) {
+    mysqli_close($koneksi);
+    header("Location: transaksi.php?status=gagal");
+    exit;
+}
+
+mysqli_stmt_bind_param($stmt_transaksi, "isssis", $id_user, $tanggal, $jam_ambil, $catatan, $total_bayar, $status_awal);
+$simpan_transaksi = mysqli_stmt_execute($stmt_transaksi);
+$id_transaksi = mysqli_insert_id($koneksi);
+mysqli_stmt_close($stmt_transaksi);
+
+if (!$simpan_transaksi || $id_transaksi <= 0) {
+    mysqli_close($koneksi);
+    header("Location: transaksi.php?status=gagal");
+    exit;
+}
+
+$sql_detail = "INSERT INTO detail_transaksi (id_transaksi, id_menu, jumlah, subtotal)
+               VALUES (?, ?, ?, ?)";
+$stmt_detail = mysqli_prepare($koneksi, $sql_detail);
+
+if (!$stmt_detail) {
+    mysqli_close($koneksi);
+    header("Location: transaksi.php?status=gagal");
+    exit;
+}
+
+for ($i = 0; $i < count($detail_pesanan); $i++) {
+    $id_menu = $detail_pesanan[$i]["id_menu"];
+    $jumlah = $detail_pesanan[$i]["jumlah"];
+    $subtotal = $detail_pesanan[$i]["subtotal"];
+
+    mysqli_stmt_bind_param($stmt_detail, "iiii", $id_transaksi, $id_menu, $jumlah, $subtotal);
+    if (!mysqli_stmt_execute($stmt_detail)) {
+        mysqli_stmt_close($stmt_detail);
+        mysqli_close($koneksi);
+        header("Location: transaksi.php?status=gagal");
+        exit;
+    }
+}
+
+mysqli_stmt_close($stmt_detail);
+mysqli_close($koneksi);
+
+header("Location: detail_transaksi.php?id=" . $id_transaksi . "&status=sukses");
+exit;
 ?>
