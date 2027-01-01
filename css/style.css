@@ -199,3 +199,65 @@
 .profil .informasi {
   color: #5b5b5b
 }
+
+/* ==== Index (Ahmad) ==== */
+.index-isi {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.index {
+  background-color: white;
+  width: 600px;
+  padding: 40px 30px;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+.index h1 {
+  color: #f24822;
+  margin-bottom: 20px;
+}
+.index p {
+  color: #555;
+  line-height: 1.6;
+}
+.deskripsi-index {
+  font-size: 17px;
+}
+.link-index {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 30px 20px;
+  flex-wrap: wrap;
+}
+.link-index a {
+  padding: 11px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.tombol-index {
+  background-color: #f24822;
+  color: white;
+}
+.tombol-index:hover {
+  background-color: #d93817;
+}
+.link-menu {
+  background-color: white;
+  color: #f24822;
+  border: 1px solid #f24822;
+  padding: 11px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.link-menu:hover {
+  background-color: #fff0eb;
+}
