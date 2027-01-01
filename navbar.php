@@ -37,7 +37,7 @@ $role = $_SESSION['role'] ?? "";
         <a href="profil.php">Profil</a>
 
         <p>Halo, <?php echo htmlspecialchars($nama) ?></p>
-        <form action="logout.php" method="post">
+        <form action="logout.php" method="post" onsubmit="return logout()">
           <button type="submit">Logout</button>
         </form>
       <?php } else { ?>
@@ -47,6 +47,7 @@ $role = $_SESSION['role'] ?? "";
       <?php } ?>
     </div>
   </div>
+  <script src="js/script.js"></script>
 </body>
 
 </html>
