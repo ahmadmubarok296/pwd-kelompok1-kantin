@@ -25,6 +25,7 @@ if (!$data) {
   <title>Profil</title>
 </head>
 <body>
+  <?php require_once "navbar.php" ?>
   <h2>Profil pengguna</h2>
   <p>Informasi akun pengguna Sajira</p>
 

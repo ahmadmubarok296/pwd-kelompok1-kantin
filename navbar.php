@@ -29,6 +29,8 @@ $role = $_SESSION['role'] ?? "";
     <div class="menu">
       <?php if ($cek_login) { ?>
 
+      <a href="menu.php">Menu</a>
+
         <?php if ($role == "Pembeli") { ?>
           <a href="transaksi.php">Pesan Pre-Order</a>
           <a href="riwayat.php">Riwayat Pesanan</a>
