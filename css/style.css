@@ -69,18 +69,12 @@
   margin-top: 10px;
   margin-bottom: 50px;
 }
-.login-body label {
-  display: block;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 10px;
-}
 .login-body input {
-  width: 95%;
+  width: 94%;
   padding: 9px;
   border: 2px solid rgb(130, 127, 127);
   border-radius: 5px;
-  margin-bottom: 18px;
+  margin-top: 10px;
 }
 .login-body button {
   width: 100%;
@@ -104,3 +98,62 @@
   color: #d93817;
 }
 
+/* ==== Register (Ahmad) ==== */
+.register-isi {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.register {
+  background-color: white;
+  width: 350px;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+}
+.register-judul {
+  text-align: center;
+  color: #f24822;
+  margin-top: 10px;
+  margin-bottom: 50px;
+}
+.register-isi input {
+  width: 94%;
+  padding: 9px;
+  border: 2px solid rgb(130, 127, 127);
+  border-radius: 5px;
+  margin-top: 10px;
+}
+.opsi {
+  width: 100%;
+  padding: 9px;
+  border: 2px solid rgb(130, 127, 127);
+  border-radius: 5px;
+  margin-top: 10px;
+  text-align: center;
+}
+.register-isi button {
+  width: 100%;
+  padding: 10px;
+  background-color: #f24822;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.register-isi button:hover {
+  background-color: #d93817;
+}
+.register-isi a {
+  color: #f24822;
+  text-decoration: none;
+}
+.register-isi a:hover {
+  text-decoration: underline;
+  color: #d93817;
+}
