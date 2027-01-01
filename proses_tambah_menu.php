@@ -4,7 +4,7 @@ require_once "auth.php";
 $role = isset($_SESSION["role"]) ? $_SESSION["role"] : "";
 $user_id = isset($_SESSION["user_id"]) ? (int) $_SESSION["user_id"] : 0;
 
-if ($role !== "penjual") {
+if ($role !== "Penjual") {
     header("Location: menu.php");
     exit;
 }

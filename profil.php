@@ -19,34 +19,47 @@ if (!$data) {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Profil</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <h2>Profil pengguna</h2>
-  <p>Informasi akun pengguna Sajira</p>
 
-  <table>
-    <tr>
-      <th>Nama</th>
-      <th>:</th>
-      <td><?php echo $data['nama'] ?></td>
-    </tr>
-    <tr>
-      <th>Username</th>
-      <th>:</th>
-      <td><?php echo $data['username'] ?></td>
-    </tr>
-    <tr>
-      <th>Status akun</th>
-      <th>:</th>
-      <td><?php echo $data['role'] ?></td>
-    </tr>
-  </table>
+<body class="profil-isi">
+  <?php require_once "navbar.php" ?>
+
+  <div class="profil">
+    <h2>Profil pengguna</h2>
+    <p class="deskripsi-profil">Informasi akun pengguna Sajira</p>
+
+    <table>
+      <tr>
+        <th>INFORMASI</th>
+        <th></th>
+        <th>DATA</th>
+      </tr>
+      <tr>
+        <th class="informasi">Nama</th>
+        <th>:</th>
+        <td><?php echo $data['nama'] ?></td>
+      </tr>
+      <tr>
+        <th class="informasi">Username</th>
+        <th>:</th>
+        <td><?php echo $data['username'] ?></td>
+      </tr>
+      <tr>
+        <th class="informasi">Status akun</th>
+        <th>:</th>
+        <td><?php echo $data['role'] ?></td>
+      </tr>
+    </table>
+  </div>
 </body>
+
 </html>
-<?php 
+<?php
 mysqli_stmt_close($stmt);
 ?>
