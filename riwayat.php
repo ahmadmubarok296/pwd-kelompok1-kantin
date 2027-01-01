@@ -24,6 +24,23 @@ if ($role === "pembeli") {
         mysqli_stmt_execute($stmt);
         $hasil = mysqli_stmt_get_result($stmt);
     }
+} else {
+    $sql = "SELECT DISTINCT transaksi.id_transaksi, transaksi.tanggal, transaksi.jam_ambil,
+                            transaksi.catatan, transaksi.total, transaksi.status,
+                            users.nama AS nama_pembeli
+            FROM transaksi
+            INNER JOIN users ON transaksi.id_user = users.id_users
+            INNER JOIN detail_transaksi ON transaksi.id_transaksi = detail_transaksi.id_transaksi
+            INNER JOIN menu ON detail_transaksi.id_menu = menu.id_menu
+            INNER JOIN kantin ON menu.id_kantin = kantin.id_kantin
+            WHERE kantin.id_penjual = ?
+            ORDER BY transaksi.id_transaksi DESC";
+    $stmt = mysqli_prepare($koneksi, $sql);
+    if ($stmt) {
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
+        mysqli_stmt_execute($stmt);
+        $hasil = mysqli_stmt_get_result($stmt);
+    }
 }
 
 $jumlah_data = $hasil ? mysqli_num_rows($hasil) : 0;
@@ -51,6 +68,9 @@ $jumlah_data = $hasil ? mysqli_num_rows($hasil) : 0;
                 <thead>
                     <tr>
                         <th>No</th>
+                        <?php if ($role === "penjual") { ?>
+                            <th>Pembeli</th>
+                        <?php } ?>
                         <th>Tanggal</th>
                         <th>Jam Ambil</th>
                         <th>Catatan</th>
@@ -63,6 +83,9 @@ $jumlah_data = $hasil ? mysqli_num_rows($hasil) : 0;
                     <?php $no = 1; while ($baris = mysqli_fetch_assoc($hasil)) { ?>
                         <tr>
                             <td><?php echo $no++; ?></td>
+                            <?php if ($role === "penjual") { ?>
+                                <td><?php echo htmlspecialchars($baris["nama_pembeli"]); ?></td>
+                            <?php } ?>
                             <td><?php echo htmlspecialchars($baris["tanggal"]); ?></td>
                             <td><?php echo htmlspecialchars($baris["jam_ambil"]); ?></td>
                             <td><?php echo htmlspecialchars($baris["catatan"]); ?></td>
@@ -70,6 +93,17 @@ $jumlah_data = $hasil ? mysqli_num_rows($hasil) : 0;
                             <td><?php echo htmlspecialchars($baris["status"]); ?></td>
                             <td>
                                 <a href="detail_transaksi.php?id=<?php echo (int) $baris["id_transaksi"]; ?>" class="btn">Detail</a>
+                                <?php if ($role === "penjual") { ?>
+                                    <form class="inline" action="update_status.php" method="post">
+                                        <input type="hidden" name="id_transaksi" value="<?php echo (int) $baris["id_transaksi"]; ?>">
+                                        <select name="status">
+                                            <option value="Diproses" <?php if ($baris["status"] === "Diproses") { echo "selected"; } ?>>Diproses</option>
+                                            <option value="Siap Diambil" <?php if ($baris["status"] === "Siap Diambil") { echo "selected"; } ?>>Siap Diambil</option>
+                                            <option value="Selesai" <?php if ($baris["status"] === "Selesai") { echo "selected"; } ?>>Selesai</option>
+                                        </select>
+                                        <button type="submit" class="btn">Simpan</button>
+                                    </form>
+                                <?php } ?>
                             </td>
                         </tr>
                     <?php } ?>
