@@ -4,6 +4,8 @@ require_once "koneksi.php";
 
 $user_id = (int) $_SESSION["user_id"];
 $role = isset($_SESSION["role"]) ? strtolower($_SESSION["role"]) : "";
+$tanggal = isset($_GET["tanggal"]) ? trim($_GET["tanggal"]) : "";
+$status_pesan = isset($_GET["status"]) ? $_GET["status"] : "";
 
 if ($role !== "pembeli" && $role !== "penjual") {
     header("Location: menu.php");
@@ -14,33 +16,62 @@ $hasil = false;
 $stmt = null;
 
 if ($role === "pembeli") {
-    $sql = "SELECT id_transaksi, tanggal, jam_ambil, catatan, total, status
-            FROM transaksi
-            WHERE id_user = ?
-            ORDER BY id_transaksi DESC";
-    $stmt = mysqli_prepare($koneksi, $sql);
-    if ($stmt) {
-        mysqli_stmt_bind_param($stmt, "i", $user_id);
-        mysqli_stmt_execute($stmt);
-        $hasil = mysqli_stmt_get_result($stmt);
+    if ($tanggal !== "") {
+        $sql = "SELECT id_transaksi, tanggal, jam_ambil, catatan, total, status
+                FROM transaksi
+                WHERE id_user = ? AND tanggal = ?
+                ORDER BY id_transaksi DESC";
+        $stmt = mysqli_prepare($koneksi, $sql);
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, "is", $user_id, $tanggal);
+        }
+    } else {
+        $sql = "SELECT id_transaksi, tanggal, jam_ambil, catatan, total, status
+                FROM transaksi
+                WHERE id_user = ?
+                ORDER BY id_transaksi DESC";
+        $stmt = mysqli_prepare($koneksi, $sql);
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, "i", $user_id);
+        }
     }
 } else {
-    $sql = "SELECT DISTINCT transaksi.id_transaksi, transaksi.tanggal, transaksi.jam_ambil,
-                            transaksi.catatan, transaksi.total, transaksi.status,
-                            users.nama AS nama_pembeli
-            FROM transaksi
-            INNER JOIN users ON transaksi.id_user = users.id_users
-            INNER JOIN detail_transaksi ON transaksi.id_transaksi = detail_transaksi.id_transaksi
-            INNER JOIN menu ON detail_transaksi.id_menu = menu.id_menu
-            INNER JOIN kantin ON menu.id_kantin = kantin.id_kantin
-            WHERE kantin.id_penjual = ?
-            ORDER BY transaksi.id_transaksi DESC";
-    $stmt = mysqli_prepare($koneksi, $sql);
-    if ($stmt) {
-        mysqli_stmt_bind_param($stmt, "i", $user_id);
-        mysqli_stmt_execute($stmt);
-        $hasil = mysqli_stmt_get_result($stmt);
+    if ($tanggal !== "") {
+        $sql = "SELECT DISTINCT transaksi.id_transaksi, transaksi.tanggal, transaksi.jam_ambil,
+                                transaksi.catatan, transaksi.total, transaksi.status,
+                                users.nama AS nama_pembeli
+                FROM transaksi
+                INNER JOIN users ON transaksi.id_user = users.id_users
+                INNER JOIN detail_transaksi ON transaksi.id_transaksi = detail_transaksi.id_transaksi
+                INNER JOIN menu ON detail_transaksi.id_menu = menu.id_menu
+                INNER JOIN kantin ON menu.id_kantin = kantin.id_kantin
+                WHERE kantin.id_penjual = ? AND transaksi.tanggal = ?
+                ORDER BY transaksi.id_transaksi DESC";
+        $stmt = mysqli_prepare($koneksi, $sql);
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, "is", $user_id, $tanggal);
+        }
+    } else {
+        $sql = "SELECT DISTINCT transaksi.id_transaksi, transaksi.tanggal, transaksi.jam_ambil,
+                                transaksi.catatan, transaksi.total, transaksi.status,
+                                users.nama AS nama_pembeli
+                FROM transaksi
+                INNER JOIN users ON transaksi.id_user = users.id_users
+                INNER JOIN detail_transaksi ON transaksi.id_transaksi = detail_transaksi.id_transaksi
+                INNER JOIN menu ON detail_transaksi.id_menu = menu.id_menu
+                INNER JOIN kantin ON menu.id_kantin = kantin.id_kantin
+                WHERE kantin.id_penjual = ?
+                ORDER BY transaksi.id_transaksi DESC";
+        $stmt = mysqli_prepare($koneksi, $sql);
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, "i", $user_id);
+        }
     }
+}
+
+if ($stmt) {
+    mysqli_stmt_execute($stmt);
+    $hasil = mysqli_stmt_get_result($stmt);
 }
 
 $jumlah_data = $hasil ? mysqli_num_rows($hasil) : 0;
@@ -58,6 +89,21 @@ $jumlah_data = $hasil ? mysqli_num_rows($hasil) : 0;
 
     <div class="container">
         <h2><?php echo ($role === "penjual") ? "Daftar Pesanan Masuk" : "Riwayat Pesanan Saya"; ?></h2>
+
+        <?php if ($status_pesan === "status_diubah") { ?>
+            <p class="sukses">Status pesanan berhasil diperbarui.</p>
+        <?php } elseif ($status_pesan === "tidak_diizinkan") { ?>
+            <p class="gagal">Anda tidak memiliki akses untuk mengubah pesanan ini.</p>
+        <?php } elseif ($status_pesan === "gagal") { ?>
+            <p class="gagal">Gagal memperbarui status pesanan.</p>
+        <?php } ?>
+
+        <form action="riwayat.php" method="get" class="filter-tanggal">
+            <label for="tanggal">Filter Tanggal:</label>
+            <input type="date" id="tanggal" name="tanggal" value="<?php echo htmlspecialchars($tanggal); ?>">
+            <button type="submit" class="btn">Filter</button>
+            <a href="riwayat.php" class="btn">Reset</a>
+        </form>
 
         <?php if (!$hasil) { ?>
             <p class="gagal">Gagal mengambil data riwayat pesanan.</p>
