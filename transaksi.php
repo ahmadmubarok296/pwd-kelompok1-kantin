@@ -1,5 +1,12 @@
 <?php
+require_once "auth.php";
 require_once "koneksi.php";
+
+$role = isset($_SESSION["role"]) ? strtolower($_SESSION["role"]) : "";
+if ($role !== "pembeli") {
+    header("Location: menu.php");
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
