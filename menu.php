@@ -83,13 +83,13 @@ $jumlah = $hasil ? mysqli_num_rows($hasil) : 0;
                             <?php echo htmlspecialchars($baris["nama_kantin"]); ?>
                             <?php if ($baris["status_buka"] === "tutup") { echo " (Tutup)"; } ?>
                         </td>
-                        <td>Rp <?php echo number_format((int) $baris["harga"], 0, ",", "."); ?></td>
+                        <td>Rp <?php echo (int) $baris["harga"]; ?></td>
                         <td><?php echo ($baris["status_menu"] === "tersedia") ? "Tersedia" : "Habis"; ?></td>
                         <?php if ($role === "penjual") { ?>
                             <td>
                                 <a href="edit_menu.php?id=<?php echo (int) $baris["id_menu"]; ?>" class="btn btn-edit">Edit</a>
                                 <form class="inline" action="hapus_menu.php" method="post"
-                                      onsubmit="return confirm('Yakin ingin menghapus menu ini?');">
+                                    onsubmit="return confirm('Yakin ingin menghapus menu ini?');">
                                     <input type="hidden" name="id_menu" value="<?php echo (int) $baris["id_menu"]; ?>">
                                     <button type="submit" class="btn btn-hapus">Hapus</button>
                                 </form>
