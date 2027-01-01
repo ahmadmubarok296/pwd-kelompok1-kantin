@@ -6,7 +6,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
 $role = isset($_SESSION["role"]) ? $_SESSION["role"] : "";
 $user_id = isset($_SESSION["user_id"]) ? (int) $_SESSION["user_id"] : 0;
 
-if($role === "penjual") {
+if($role === "Penjual") {
     $sql = "SELECT menu.id_menu, menu.nama_menu, kantin.nama_kantin, kantin.status_buka,
             menu.harga, menu.status_menu FROM menu
             INNER JOIN kantin ON menu.id_kantin = kantin.id_kantin 
@@ -53,7 +53,7 @@ $jumlah = $hasil ? mysqli_num_rows($hasil) : 0;
             <p class="gagal">Terjadi kesalahan saat memproses data menu.</p>
         <?php } ?>
 
-        <?php if ($role === "penjual") { ?>
+        <?php if ($role === "Penjual") { ?>
             <div class="area-tambah">
                 <a href="tambah_menu.php" class="btn">+ Tambah Menu</a>
             </div>
@@ -71,7 +71,7 @@ $jumlah = $hasil ? mysqli_num_rows($hasil) : 0;
                     <th>Nama Kantin</th>
                     <th>Harga</th>
                     <th>Status</th>
-                    <?php if ($role === "penjual") { ?>
+                    <?php if ($role === "Penjual") { ?>
                         <th>Aksi</th>
                     <?php } ?>
                 </tr>
@@ -85,7 +85,7 @@ $jumlah = $hasil ? mysqli_num_rows($hasil) : 0;
                         </td>
                         <td>Rp <?php echo (int) $baris["harga"]; ?></td>
                         <td><?php echo ($baris["status_menu"] === "tersedia") ? "Tersedia" : "Habis"; ?></td>
-                        <?php if ($role === "penjual") { ?>
+                        <?php if ($role === "Penjual") { ?>
                             <td>
                                 <a href="edit_menu.php?id=<?php echo (int) $baris["id_menu"]; ?>" class="btn btn-edit">Edit</a>
                                 <form class="inline" action="hapus_menu.php" method="post"
