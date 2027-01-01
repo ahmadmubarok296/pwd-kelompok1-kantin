@@ -32,5 +32,27 @@ if (formTransaksi) {
         daftarJumlah[i].addEventListener("change", hitungTotalTransaksi);
     }
 
+    formTransaksi.addEventListener("submit", function (event) {
+        let totalItem = 0;
+
+        for (let i = 0; i < daftarJumlah.length; i++) {
+            totalItem = totalItem + Number(daftarJumlah[i].value);
+        }
+
+        const jamAmbil = document.getElementById("jam_ambil");
+
+        if (totalItem <= 0) {
+            event.preventDefault();
+            alert("Pilih minimal 1 menu dengan jumlah lebih dari 0.");
+            return;
+        }
+
+        if (jamAmbil && jamAmbil.value === "") {
+            event.preventDefault();
+            alert("Jam pengambilan wajib diisi.");
+            return;
+        }
+    });
+
     hitungTotalTransaksi();
 }
