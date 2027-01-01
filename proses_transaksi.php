@@ -41,4 +41,47 @@ if (count($item_terpilih) === 0) {
     header("Location: transaksi.php?status=kosong");
     exit;
 }
+
+$detail_pesanan = [];
+$total_bayar = 0;
+
+$sql_menu = "SELECT menu.id_menu, menu.harga, menu.status_menu, kantin.status_buka
+             FROM menu
+             INNER JOIN kantin ON menu.id_kantin = kantin.id_kantin
+             WHERE menu.id_menu = ?";
+$stmt_menu = mysqli_prepare($koneksi, $sql_menu);
+
+if (!$stmt_menu) {
+    header("Location: transaksi.php?status=gagal");
+    exit;
+}
+
+for ($i = 0; $i < count($item_terpilih); $i++) {
+    $id_menu = $item_terpilih[$i]["id_menu"];
+    $jumlah = $item_terpilih[$i]["jumlah"];
+
+    mysqli_stmt_bind_param($stmt_menu, "i", $id_menu);
+    mysqli_stmt_execute($stmt_menu);
+    $hasil_menu = mysqli_stmt_get_result($stmt_menu);
+    $data_menu = $hasil_menu ? mysqli_fetch_assoc($hasil_menu) : null;
+
+    if (!$data_menu || $data_menu["status_menu"] !== "tersedia" || $data_menu["status_buka"] !== "buka") {
+        mysqli_stmt_close($stmt_menu);
+        mysqli_close($koneksi);
+        header("Location: transaksi.php?status=tidak_tersedia");
+        exit;
+    }
+
+    $harga = (int) $data_menu["harga"];
+    $subtotal = $harga * $jumlah;
+    $total_bayar = $total_bayar + $subtotal;
+
+    $detail_pesanan[] = [
+        "id_menu" => $id_menu,
+        "jumlah" => $jumlah,
+        "subtotal" => $subtotal
+    ];
+}
+
+mysqli_stmt_close($stmt_menu);
 ?>
