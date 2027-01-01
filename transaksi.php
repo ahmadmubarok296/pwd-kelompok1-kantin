@@ -45,7 +45,9 @@ $jumlah_menu = $hasil ? mysqli_num_rows($hasil) : 0;
                     </tr>
                 </thead>
                 <tbody>
-                    <?php while ($baris = mysqli_fetch_assoc($hasil)) { ?>
+                    <?php while ($baris = mysqli_fetch_assoc($hasil)) {
+                        $tidak_tersedia = ($baris["status_menu"] !== "tersedia" || $baris["status_buka"] !== "buka");
+                    ?>
                         <tr>
                             <td>
                                 <?php echo htmlspecialchars($baris["nama_menu"]); ?>
@@ -63,7 +65,11 @@ $jumlah_menu = $hasil ? mysqli_num_rows($hasil) : 0;
                                 <?php echo ($baris["status_menu"] === "tersedia") ? "Tersedia" : "Habis"; ?>
                             </td>
                             <td>
-                                <input type="number" name="jumlah[]" class="jumlah-item" value="0" min="0">
+                                <?php if ($tidak_tersedia) { ?>
+                                    <input type="number" name="jumlah[]" class="jumlah-item" value="0" min="0" max="0" readonly>
+                                <?php } else { ?>
+                                    <input type="number" name="jumlah[]" class="jumlah-item" value="0" min="0">
+                                <?php } ?>
                             </td>
                             <td>
                                 Rp <span class="subtotal-item">0</span>
