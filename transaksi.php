@@ -8,6 +8,8 @@ if ($role !== "pembeli") {
     exit;
 }
 
+$status = isset($_GET["status"]) ? $_GET["status"] : "";
+
 $sql = "SELECT menu.id_menu, menu.nama_menu, menu.harga, menu.status_menu,
                kantin.nama_kantin, kantin.status_buka
         FROM menu
@@ -25,7 +27,20 @@ $jumlah_menu = $hasil ? mysqli_num_rows($hasil) : 0;
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h2>Form Pemesanan Pre-Order</h2>
+    <?php include "navbar.php"; ?>
+
+    <div class="container">
+        <h2>Form Pemesanan Pre-Order</h2>
+
+        <?php if ($status === "kosong") { ?>
+            <p class="gagal">Pilih minimal 1 menu dengan jumlah lebih dari 0.</p>
+        <?php } elseif ($status === "jam_kosong") { ?>
+            <p class="gagal">Jam pengambilan wajib diisi.</p>
+        <?php } elseif ($status === "tidak_tersedia") { ?>
+            <p class="gagal">Ada menu yang sudah habis atau kantin sedang tutup.</p>
+        <?php } elseif ($status === "gagal") { ?>
+            <p class="gagal">Pesanan gagal disimpan. Silakan coba lagi.</p>
+        <?php } ?>
 
     <?php if (!$hasil) { ?>
         <p>Gagal mengambil data menu: <?php echo htmlspecialchars(mysqli_error($koneksi)); ?></p>
@@ -92,7 +107,9 @@ $jumlah_menu = $hasil ? mysqli_num_rows($hasil) : 0;
         </form>
         <?php mysqli_free_result($hasil); ?>
     <?php } ?>
+    </div>
 
+    <script src="js/script.js"></script>
 </body>
 </html>
 <?php mysqli_close($koneksi); ?>
