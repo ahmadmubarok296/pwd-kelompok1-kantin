@@ -326,3 +326,40 @@
 .btn:hover {
   background-color: #d93817;
 }
+.filter-tanggal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.filter-tanggal input[type="date"] {
+  padding: 7px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+}
+form.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+}
+form.inline select {
+  padding: 6px 8px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+}
+.sukses {
+  background-color: #e6f4ea;
+  border-left: 5px solid #2e7d32;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+.gagal {
+  background-color: #fdecea;
+  border-left: 5px solid #c0392b;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
