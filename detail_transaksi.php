@@ -5,6 +5,7 @@ require_once "koneksi.php";
 $user_id = (int) $_SESSION["user_id"];
 $role = isset($_SESSION["role"]) ? strtolower($_SESSION["role"]) : "";
 $id_transaksi = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
+$status_pesan = isset($_GET["status"]) ? $_GET["status"] : "";
 
 if ($role !== "pembeli" && $role !== "penjual") {
     header("Location: menu.php");
@@ -99,7 +100,15 @@ if ($role === "pembeli") {
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <div class="no-print">
+        <?php include "navbar.php"; ?>
+    </div>
+
     <div class="container">
+        <?php if ($status_pesan === "sukses") { ?>
+            <p class="sukses no-print">Pesanan pre-order berhasil dibuat.</p>
+        <?php } ?>
+
         <div class="struk-box">
             <h2>Detail Transaksi #<?php echo (int) $transaksi["id_transaksi"]; ?></h2>
 
@@ -139,6 +148,11 @@ if ($role === "pembeli") {
             </table>
 
             <p><strong>Total Transaksi: Rp <?php echo number_format((int) $transaksi["total"], 0, ",", "."); ?></strong></p>
+
+            <div class="aksi-struk no-print">
+                <button type="button" class="btn" onclick="window.print()">Cetak Struk</button>
+                <a href="riwayat.php" class="btn">Kembali ke Riwayat</a>
+            </div>
         </div>
     </div>
 </body>

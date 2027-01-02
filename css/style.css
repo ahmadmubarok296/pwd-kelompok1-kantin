@@ -262,6 +262,28 @@
   background-color: #fff0eb;
 }
 
+/* ===== CSS TRANSAKSI (Caca) ===== */
+.container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+.container h2 {
+  color: #f24822;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+.container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+}
+.container th,
+.container td {
+  border: 1px solid #dddddd;
 /* ==== Halaman menu & Pesan (Nadia) ==== */
 .container {
   font-family: Arial, sans-serif;
@@ -341,6 +363,105 @@
   background-color: #f24822;
   color: #ffffff;
 }
+#form-transaksi input[type="number"],
+#form-transaksi input[type="time"],
+#form-transaksi textarea {
+  padding: 8px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+#form-transaksi input[type="number"] {
+  width: 75px;
+}
+#form-transaksi input[readonly] {
+  background-color: #eeeeee;
+  color: #777777;
+}
+#form-transaksi textarea {
+  width: 100%;
+  max-width: 450px;
+}
+#form-transaksi button[type="submit"],
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #f24822;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+#form-transaksi button[type="submit"]:hover,
+.btn:hover {
+  background-color: #d93817;
+}
+.filter-tanggal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.filter-tanggal input[type="date"] {
+  padding: 7px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+}
+form.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+}
+form.inline select {
+  padding: 6px 8px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+}
+.sukses {
+  background-color: #e6f4ea;
+  border-left: 5px solid #2e7d32;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+.gagal {
+  background-color: #fdecea;
+  border-left: 5px solid #c0392b;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+.struk-box {
+  border: 1px dashed #bbbbbb;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+.struk-box p {
+  margin: 6px 0;
+}
+.aksi-struk {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+@media print {
+  .no-print {
+    display: none;
+  }
+  .container {
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+  .struk-box {
+    border: none;
+    background-color: #ffffff;
+  }
 .container td {
   color: #555;
 }
