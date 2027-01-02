@@ -363,3 +363,31 @@ form.inline select {
   margin-bottom: 16px;
   border-radius: 4px;
 }
+.struk-box {
+  border: 1px dashed #bbbbbb;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+.struk-box p {
+  margin: 6px 0;
+}
+.aksi-struk {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+@media print {
+  .no-print {
+    display: none;
+  }
+  .container {
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+  .struk-box {
+    border: none;
+    background-color: #ffffff;
+  }
+}
