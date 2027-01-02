@@ -368,3 +368,49 @@ form.inline {
 .form-box button {
   margin-top: 16px;
 }
+
+/* ==== Hasil Registrasi (ahmad) ==== */
+.hasil-registrasi-isi {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hasil-registrasi {
+  background-color: white;
+  width: 450px;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+.pesan-berhasil {
+  color: #f24822;
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+.pesan-gagal {
+  color: red;
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+.hasil-link {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hasil-link a {
+  padding: 11px;
+  background-color: #f24822;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+}
+.hasil-link a:hover {
+  background-color: #d93817;
+}
