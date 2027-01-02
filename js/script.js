@@ -60,3 +60,32 @@ if (formTransaksi) {
 function logout() {
     return confirm("Apakah kamu yakin ingin logout?")
 }
+
+/* ==== Bagian Menu (Nadia) ==== */
+const formMenu = document.getElementById("form-menu");
+
+if (formMenu) {
+    formMenu.addEventListener("submit", function (event) {
+        const inputNama  = document.getElementById("nama_menu");
+        const inputHarga = document.getElementById("harga");
+        const pesanError = document.getElementById("pesan-error-menu");
+        const harga      = Number(inputHarga.value);
+
+        let pesan = "";
+
+        if (inputNama.value === "") {
+            pesan = "Nama menu wajib diisi.";
+        } else if (inputHarga.value === "" || harga <= 0) {
+            pesan = "Harga harus lebih dari 0.";
+        }
+
+        if (pesan !== "") {
+            event.preventDefault();
+            pesanError.textContent = pesan;
+            pesanError.hidden = false;
+        } else {
+            pesanError.textContent = "";
+            pesanError.hidden = true;
+        }
+    });
+}

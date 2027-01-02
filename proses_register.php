@@ -17,11 +17,6 @@ $sql = "INSERT INTO users(nama, username, password, role) VALUES(?,?,?,?)";
 $stmt = mysqli_prepare($koneksi, $sql);
 mysqli_stmt_bind_param($stmt, "ssss", $nama, $username, $hash, $role);
 
-if (mysqli_stmt_execute($stmt)) {
-  echo "User : " . htmlspecialchars($nama) . " Berhasil Dibuat";
-} else {
-  echo "Gagal : " . htmlspecialchars(mysqli_stmt_error($stmt));
-}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -30,12 +25,24 @@ if (mysqli_stmt_execute($stmt)) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
-  <br><br>
-  <a href="login.php">Masuk Ke Menu Login</a> ||
-  <a href="register.php">Kembali Ke Registrasi</a>
+<body class="hasil-registrasi-isi">
+  <div class="hasil-registrasi">
+    <?php
+    if (mysqli_stmt_execute($stmt)) {
+      echo "<p class='pesan-berhasil'>User : " . htmlspecialchars($nama) . " Berhasil Dibuat</p>";
+    } else {
+      echo "<p class='pesan-gagal'>Gagal : " . htmlspecialchars(mysqli_stmt_error($stmt)) . "</p>";
+    }
+    ?>
+    <br><br>
+    <div class="hasil-link">
+      <a href="login.php">Masuk Ke Menu Login</a>
+      <a href="register.php">Kembali Ke Registrasi</a>
+    </div>
+  </div>
 </body>
 
 </html>
