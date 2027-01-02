@@ -58,4 +58,94 @@ if (!$transaksi) {
     header("Location: riwayat.php?status=tidak_diizinkan");
     exit;
 }
+
+$hasil_detail = false;
+$stmt_detail = null;
+
+if ($role === "pembeli") {
+    $sql_detail = "SELECT menu.nama_menu, menu.harga, kantin.nama_kantin,
+                          detail_transaksi.jumlah, detail_transaksi.subtotal
+                   FROM detail_transaksi
+                   INNER JOIN menu ON detail_transaksi.id_menu = menu.id_menu
+                   INNER JOIN kantin ON menu.id_kantin = kantin.id_kantin
+                   WHERE detail_transaksi.id_transaksi = ?";
+    $stmt_detail = mysqli_prepare($koneksi, $sql_detail);
+    if ($stmt_detail) {
+        mysqli_stmt_bind_param($stmt_detail, "i", $id_transaksi);
+        mysqli_stmt_execute($stmt_detail);
+        $hasil_detail = mysqli_stmt_get_result($stmt_detail);
+    }
+} else {
+    $sql_detail = "SELECT menu.nama_menu, menu.harga, kantin.nama_kantin,
+                          detail_transaksi.jumlah, detail_transaksi.subtotal
+                   FROM detail_transaksi
+                   INNER JOIN menu ON detail_transaksi.id_menu = menu.id_menu
+                   INNER JOIN kantin ON menu.id_kantin = kantin.id_kantin
+                   WHERE detail_transaksi.id_transaksi = ? AND kantin.id_penjual = ?";
+    $stmt_detail = mysqli_prepare($koneksi, $sql_detail);
+    if ($stmt_detail) {
+        mysqli_stmt_bind_param($stmt_detail, "ii", $id_transaksi, $user_id);
+        mysqli_stmt_execute($stmt_detail);
+        $hasil_detail = mysqli_stmt_get_result($stmt_detail);
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Transaksi | Sajira</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="struk-box">
+            <h2>Detail Transaksi #<?php echo (int) $transaksi["id_transaksi"]; ?></h2>
+
+            <p><strong>Pembeli:</strong> <?php echo htmlspecialchars($transaksi["nama_pembeli"]); ?></p>
+            <p><strong>Tanggal:</strong> <?php echo htmlspecialchars($transaksi["tanggal"]); ?></p>
+            <p><strong>Jam Ambil:</strong> <?php echo htmlspecialchars($transaksi["jam_ambil"]); ?></p>
+            <p><strong>Status:</strong> <?php echo htmlspecialchars($transaksi["status"]); ?></p>
+            <p><strong>Catatan:</strong> <?php echo ($transaksi["catatan"] !== "") ? htmlspecialchars($transaksi["catatan"]) : "-"; ?></p>
+
+            <table border="1" cellpadding="8" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Menu</th>
+                        <th>Kantin</th>
+                        <th>Harga</th>
+                        <th>Jumlah</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if ($hasil_detail) {
+                        $no = 1;
+                        while ($item = mysqli_fetch_assoc($hasil_detail)) { ?>
+                            <tr>
+                                <td><?php echo $no++; ?></td>
+                                <td><?php echo htmlspecialchars($item["nama_menu"]); ?></td>
+                                <td><?php echo htmlspecialchars($item["nama_kantin"]); ?></td>
+                                <td>Rp <?php echo number_format((int) $item["harga"], 0, ",", "."); ?></td>
+                                <td><?php echo (int) $item["jumlah"]; ?></td>
+                                <td>Rp <?php echo number_format((int) $item["subtotal"], 0, ",", "."); ?></td>
+                            </tr>
+                        <?php }
+                        mysqli_free_result($hasil_detail);
+                    } ?>
+                </tbody>
+            </table>
+
+            <p><strong>Total Transaksi: Rp <?php echo number_format((int) $transaksi["total"], 0, ",", "."); ?></strong></p>
+        </div>
+    </div>
+</body>
+</html>
+<?php
+if ($stmt_detail) {
+    mysqli_stmt_close($stmt_detail);
+}
+mysqli_close($koneksi);
 ?>
