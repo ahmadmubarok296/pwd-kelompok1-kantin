@@ -184,7 +184,8 @@
 .profil table {
   width: 100%;
 }
-.profil th, td {
+.profil th,
+td {
   padding: 15px 6px;
   text-align: left;
   border-bottom: 1px solid #eee;
@@ -197,7 +198,7 @@
   color: #555;
 }
 .profil .informasi {
-  color: #5b5b5b
+  color: #5b5b5b;
 }
 
 /* ==== Index (Ahmad) ==== */
@@ -284,254 +285,256 @@
 .container th,
 .container td {
   border: 1px solid #dddddd;
-/* ==== Halaman menu & Pesan (Nadia) ==== */
-.container {
-  font-family: Arial, sans-serif;
-  max-width: 960px;
-  margin: 30px auto;
-  padding: 25px;
-  background-color: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
-}
-.container h1 {
-  color: #f24822;
-  margin-top: 0;
-  margin-bottom: 16px;
-}
-.sukses {
-  background-color: #e6f4ea;
-  border-left: 5px solid #2e7d32;
-  padding: 10px 14px;
-  margin-bottom: 16px;
-}
-.gagal {
-  background-color: #fdecea;
-  border-left: 5px solid #c0392b;
-  padding: 10px 14px;
-  margin-bottom: 16px;
-}
-
-/* ==== Tombol CRUD Menu (Nadia) ==== */
-.area-tambah {
-  margin-bottom: 16px;
-}
-.btn {
-  display: inline-block;
-  padding: 8px 14px;
-  background-color: #f24822;
-  color: #ffffff;
-  text-decoration: none;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-}
-.btn:hover {
-  background-color: #d93817;
-}
-.btn-edit {
-  background-color: #2b6cb0;
-  padding: 5px 10px;
-  font-size: 13px;
-}
-.btn-edit:hover {
-  background-color: #1f4f85;
-}
-.btn-hapus {
-  background-color: #b91c1c;
-  padding: 5px 10px;
-  font-size: 13px;
-}
-.btn-hapus:hover {
-  background-color: #991b1b;
-}
-
-/* ==== Tabel menu.php (Nadia) ==== */
-.container table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-}
-.container th,
-.container td {
-  border: 1px solid #ccc;
-  padding: 10px 12px;
-  text-align: left;
-}
-.container th {
-  background-color: #f24822;
-  color: #ffffff;
-}
-#form-transaksi input[type="number"],
-#form-transaksi input[type="time"],
-#form-transaksi textarea {
-  padding: 8px 10px;
-  border: 1px solid #cccccc;
-  border-radius: 6px;
-  font-size: 14px;
-}
-#form-transaksi input[type="number"] {
-  width: 75px;
-}
-#form-transaksi input[readonly] {
-  background-color: #eeeeee;
-  color: #777777;
-}
-#form-transaksi textarea {
-  width: 100%;
-  max-width: 450px;
-}
-#form-transaksi button[type="submit"],
-.btn {
-  display: inline-block;
-  padding: 8px 16px;
-  background-color: #f24822;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  text-decoration: none;
-  font-size: 14px;
-  cursor: pointer;
-}
-#form-transaksi button[type="submit"]:hover,
-.btn:hover {
-  background-color: #d93817;
-}
-.filter-tanggal {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-.filter-tanggal input[type="date"] {
-  padding: 7px 10px;
-  border: 1px solid #cccccc;
-  border-radius: 6px;
-}
-form.inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 6px;
-}
-form.inline select {
-  padding: 6px 8px;
-  border: 1px solid #cccccc;
-  border-radius: 6px;
-}
-.sukses {
-  background-color: #e6f4ea;
-  border-left: 5px solid #2e7d32;
-  padding: 10px 14px;
-  margin-bottom: 16px;
-  border-radius: 4px;
-}
-.gagal {
-  background-color: #fdecea;
-  border-left: 5px solid #c0392b;
-  padding: 10px 14px;
-  margin-bottom: 16px;
-  border-radius: 4px;
-}
-.struk-box {
-  border: 1px dashed #bbbbbb;
-  padding: 20px;
-  border-radius: 8px;
-  background-color: #fafafa;
-}
-.struk-box p {
-  margin: 6px 0;
-}
-.aksi-struk {
-  display: flex;
-  gap: 10px;
-  margin-top: 18px;
-}
-@media print {
-  .no-print {
-    display: none;
-  }
+  /* ==== Halaman menu & Pesan (Nadia) ==== */
   .container {
-    box-shadow: none;
-    margin: 0;
-    padding: 0;
+    font-family: Arial, sans-serif;
+    max-width: 960px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+  }
+  .container h1 {
+    color: #f24822;
+    margin-top: 0;
+    margin-bottom: 16px;
+  }
+  .sukses {
+    background-color: #e6f4ea;
+    border-left: 5px solid #2e7d32;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+  .gagal {
+    background-color: #fdecea;
+    border-left: 5px solid #c0392b;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+
+  /* ==== Tombol CRUD Menu (Nadia) ==== */
+  .area-tambah {
+    margin-bottom: 16px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: #f24822;
+    color: #ffffff;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .btn:hover {
+    background-color: #d93817;
+  }
+  .btn-edit {
+    background-color: #2b6cb0;
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+  .btn-edit:hover {
+    background-color: #1f4f85;
+  }
+  .btn-hapus {
+    background-color: #b91c1c;
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+  .btn-hapus:hover {
+    background-color: #991b1b;
+  }
+
+  /* ==== Tabel menu.php (Nadia) ==== */
+  .container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  .container th,
+  .container td {
+    border: 1px solid #ccc;
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .container th {
+    background-color: #f24822;
+    color: #ffffff;
+  }
+  #form-transaksi input[type="number"],
+  #form-transaksi input[type="time"],
+  #form-transaksi textarea {
+    padding: 8px 10px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  #form-transaksi input[type="number"] {
+    width: 75px;
+  }
+  #form-transaksi input[readonly] {
+    background-color: #eeeeee;
+    color: #777777;
+  }
+  #form-transaksi textarea {
+    width: 100%;
+    max-width: 450px;
+  }
+  #form-transaksi button[type="submit"],
+  .btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #f24822;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  #form-transaksi button[type="submit"]:hover,
+  .btn:hover {
+    background-color: #d93817;
+  }
+  .filter-tanggal {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .filter-tanggal input[type="date"] {
+    padding: 7px 10px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+  }
+  form.inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 6px;
+  }
+  form.inline select {
+    padding: 6px 8px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+  }
+  .sukses {
+    background-color: #e6f4ea;
+    border-left: 5px solid #2e7d32;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+  }
+  .gagal {
+    background-color: #fdecea;
+    border-left: 5px solid #c0392b;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 4px;
   }
   .struk-box {
-    border: none;
-    background-color: #ffffff;
+    border: 1px dashed #bbbbbb;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #fafafa;
   }
-.container td {
-  color: #555;
-}
-form.inline {
-  display: inline;
-}
+  .struk-box p {
+    margin: 6px 0;
+  }
+  .aksi-struk {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  @media print {
+    .no-print {
+      display: none;
+    }
+    .container {
+      box-shadow: none;
+      margin: 0;
+      padding: 0;
+    }
+    .struk-box {
+      border: none;
+      background-color: #ffffff;
+    }
+    .container td {
+      color: #555;
+    }
+    form.inline {
+      display: inline;
+    }
 
-/* ==== Form tambah_menu & edit_menu (Nadia) ==== */
-.form-box label {
-  display: block;
-  margin-top: 12px;
-  margin-bottom: 4px;
-  font-weight: bold;
-  color: #414141;
-}
-.form-box input,
-.form-box select {
-  width: 100%;
-  max-width: 400px;
-  padding: 9px;
-  border: 2px solid rgb(130, 127, 127);
-  border-radius: 5px;
-  box-sizing: border-box;
-}
-.form-box button {
-  margin-top: 16px;
-}
+    /* ==== Form tambah_menu & edit_menu (Nadia) ==== */
+    .form-box label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      font-weight: bold;
+      color: #414141;
+    }
+    .form-box input,
+    .form-box select {
+      width: 100%;
+      max-width: 400px;
+      padding: 9px;
+      border: 2px solid rgb(130, 127, 127);
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    .form-box button {
+      margin-top: 16px;
+    }
 
-/* ==== Hasil Registrasi (ahmad) ==== */
-.hasil-registrasi-isi {
-  font-family: Arial, sans-serif;
-  background-color: #f5f5f5;
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.hasil-registrasi {
-  background-color: white;
-  width: 450px;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
-  text-align: center;
-}
-.pesan-berhasil {
-  color: #f24822;
-  font-weight: bold;
-  font-size: 18px;
-  margin-bottom: 25px;
-}
-.pesan-gagal {
-  color: red;
-  font-weight: bold;
-  font-size: 18px;
-  margin-bottom: 25px;
-}
-.hasil-link {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.hasil-link a {
-  padding: 11px;
-  background-color: #f24822;
-  color: white;
-  border-radius: 5px;
-  text-decoration: none;
-}
-.hasil-link a:hover {
-  background-color: #d93817;
+    /* ==== Hasil Registrasi (ahmad) ==== */
+    .hasil-registrasi-isi {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hasil-registrasi {
+      background-color: white;
+      width: 450px;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    .pesan-berhasil {
+      color: #f24822;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+    .pesan-gagal {
+      color: red;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+    .hasil-link {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hasil-link a {
+      padding: 11px;
+      background-color: #f24822;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+    .hasil-link a:hover {
+      background-color: #d93817;
+    }
+  }
 }
