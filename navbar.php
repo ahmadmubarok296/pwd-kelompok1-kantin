@@ -29,7 +29,7 @@ $role = $_SESSION['role'] ?? "";
     <div class="menu">
       <?php if ($cek_login) { ?>
 
-      <a href="menu.php">Menu</a>
+        <a href="menu.php">Menu</a>
 
         <?php if ($role == "Pembeli") { ?>
           <a href="transaksi.php">Pesan Pre-Order</a>
@@ -43,6 +43,7 @@ $role = $_SESSION['role'] ?? "";
           <button type="submit">Logout</button>
         </form>
       <?php } else { ?>
+        <a href="transaksi.php">Pesan Pre-Order</a>
         <a href="index.php">Beranda</a>
         <a href="login.php">Login</a>
         <a href="register.php">Daftar</a>
