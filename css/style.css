@@ -261,3 +261,68 @@
 .link-menu:hover {
   background-color: #fff0eb;
 }
+
+/* ===== CSS TRANSAKSI (Caca) ===== */
+.container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+.container h2 {
+  color: #f24822;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+.container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+}
+.container th,
+.container td {
+  border: 1px solid #dddddd;
+  padding: 10px 12px;
+  text-align: left;
+}
+.container th {
+  background-color: #f24822;
+  color: #ffffff;
+}
+#form-transaksi input[type="number"],
+#form-transaksi input[type="time"],
+#form-transaksi textarea {
+  padding: 8px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+#form-transaksi input[type="number"] {
+  width: 75px;
+}
+#form-transaksi input[readonly] {
+  background-color: #eeeeee;
+  color: #777777;
+}
+#form-transaksi textarea {
+  width: 100%;
+  max-width: 450px;
+}
+#form-transaksi button[type="submit"],
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #f24822;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+#form-transaksi button[type="submit"]:hover,
+.btn:hover {
+  background-color: #d93817;
+}
