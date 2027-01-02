@@ -324,3 +324,47 @@
 .btn-hapus:hover {
   background-color: #991b1b;
 }
+
+/* ==== Tabel menu.php (Nadia) ==== */
+.container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+.container th,
+.container td {
+  border: 1px solid #ccc;
+  padding: 10px 12px;
+  text-align: left;
+}
+.container th {
+  background-color: #f24822;
+  color: #ffffff;
+}
+.container td {
+  color: #555;
+}
+form.inline {
+  display: inline;
+}
+
+/* ==== Form tambah_menu & edit_menu (Nadia) ==== */
+.form-box label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  font-weight: bold;
+  color: #414141;
+}
+.form-box input,
+.form-box select {
+  width: 100%;
+  max-width: 400px;
+  padding: 9px;
+  border: 2px solid rgb(130, 127, 127);
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+.form-box button {
+  margin-top: 16px;
+}
